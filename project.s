@@ -27,3 +27,11 @@ valid:
     li $t2, 0
     li $t3, 1
     li $t4, 0
+
+# Fibonacci sequence input_loop
+print_loop:
+    bge $t4, $t0, finish
+    li $v0, 1
+    move $a0, $t2
+    syscall
+    li $v0, 4
