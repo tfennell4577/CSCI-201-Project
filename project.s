@@ -6,8 +6,16 @@ newline: .asciiz "\n"
 
 main:
 input_loop:
+    # Prompt user for input
     li $v0, 4
     la $a0, prompt
     syscall
     li $v0, 5
     syscall
+
+    # Check number validity
+    move $t0, $v0
+    li $t1, 25
+    bge $t0, $t1, valid
+    li $v0, 4
+    la $a0, errmsg
