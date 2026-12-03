@@ -10,6 +10,7 @@ input_loop:
     li $v0, 4
     la $a0, prompt
     syscall
+
     li $v0, 5
     syscall
 
@@ -17,6 +18,7 @@ input_loop:
     move $t0, $v0
     li $t1, 25
     bge $t0, $t1, valid
+
     li $v0, 4
     la $a0, errmsg
     syscall
@@ -31,7 +33,15 @@ valid:
 # Fibonacci sequence input_loop
 print_loop:
     bge $t4, $t0, finish
+
     li $v0, 1
     move $a0, $t2
     syscall
+
     li $v0, 4
+    la $a0, space
+    syscall
+
+    addu $t5, $t2, $t3
+    move $t2, $t3
+    move $t3, $t5
