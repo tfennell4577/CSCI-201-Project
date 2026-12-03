@@ -1,8 +1,11 @@
     .data
 prompt: .asciiz "Enter an integer greater than or equal to 25: "
-errmsg: .asciiz "Illegal number!\n"
+errmsg: .asciiz "Illegal Number!\n"
 space: .asciiz " "
 newline: .asciiz "\n"
+
+.text
+.globl main
 
 main:
 input_loop:
