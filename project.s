@@ -19,3 +19,11 @@ input_loop:
     bge $t0, $t1, valid
     li $v0, 4
     la $a0, errmsg
+    syscall
+    j input_loop
+
+# Initialization of Fibonacci sequence
+valid:
+    li $t2, 0
+    li $t3, 1
+    li $t4, 0
