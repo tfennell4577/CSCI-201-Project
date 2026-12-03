@@ -45,3 +45,12 @@ print_loop:
     addu $t5, $t2, $t3
     move $t2, $t3
     move $t3, $t5
+
+    addi $t4, $t4, 1
+    j print_loop
+
+# exit program
+finish:
+    li $v0, 4
+    la $a0, newline
+    syscall
